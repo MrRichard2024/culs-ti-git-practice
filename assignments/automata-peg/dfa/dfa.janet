@@ -18,7 +18,12 @@
 (defn complete?
   "True when `dfa` has a transition for every state and every symbol of its alphabet."
   [dfa]
-  (error "TODO: complete?"))
+    (var ok true)
+  (each state (get dfa :states)
+    (each byte (get dfa :alphabet)
+      (if (= nil (get-in dfa [:delta state byte]))
+        (set ok false))))
+  ok)
 
 (defn state-count
   "The number of states of `dfa`."
@@ -51,7 +56,14 @@
    :accept {:ab true}
    :delta {	:none {97 :a 98 :none}
            		:a {97 :a 98 :ab}
-           			:ab {97 :a 98 :none }}})
+           			:ab {97 :a 98 :none}}})
 
 # Exactly the word `ab`, over {a, b}, with no dead state, so incomplete.
-(def exactly-ab nil) # TODO
+(def exactly-ab
+  {:states [:s0 :s1 :s2]
+   :alphabet [97 98]  # a, b
+   :start :s0
+   :accept {:s2 true}
+   :delta {:s0 {97 :s1}
+           :s1 {98 :s2}
+           :s2 {}}})
