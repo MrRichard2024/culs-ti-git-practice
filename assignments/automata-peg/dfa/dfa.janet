@@ -44,7 +44,14 @@
            		:r1 {48 :r2 49 :r0}
                       		:r2 {48 :r1 49 :r2}}})
 # Words that end with `ab`, over {a, b}. Minimal and complete.
-(def ends-with-ab nil) # TODO
+(def ends-with-ab
+  {:states [:none :a :ab]
+   :alphabet [97 98]  # a, b
+   :start :none
+   :accept {:ab true}
+   :delta {	:none {97 :a 98 :none}
+           		:a {97 :a 98 :ab}
+           			:ab {97 :a 98 :none }}})
 
 # Exactly the word `ab`, over {a, b}, with no dead state, so incomplete.
 (def exactly-ab nil) # TODO
