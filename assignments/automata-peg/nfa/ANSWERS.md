@@ -12,8 +12,7 @@ nb
 
 3. Why does `third-from-end-a` need all 8 states, so that no smaller DFA exists? Hint: what must the DFA remember about the last three symbols? Find two words that end in different states and a suffix that tells them apart.
 
-   Answer: DFA state is a set of NFA states. Each NFA state is either in the set or not, so there are 2 options for each one. For n states this is 2 * 2 * ... * 2 = 2^n sets. There are no other sets, so a DFA cannot have more states. For example, 4 states give at most 2^4 = 16.
-
+   Answer: The DFA must remember the last three letters. Each one is a or b, so there are 2 * 2 * 2 = 8 cases and 8 states. For example, bab and bbb end in different states. If I add a, baba is accepted and bbba is rejected, so these states cannot be merged.
 
 4. Your construction builds only reachable subsets. For `third-from-end-a`, how many of the 16 subsets of {q0, q1, q2, q3} are never reached, and why do all reached ones contain q0?
 
