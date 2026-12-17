@@ -9,9 +9,12 @@
   (peg/compile
     ~{:S (some " ")
       :_ (any " ")
-      # TODO: the other rules from the spec.
-      :main (error (constant "TODO: grammar"))}))
-
+            :end (+ (> 0 " ") -1)
+      :stop (* "stop" :end (constant :command) (constant :stop))
+      :done (* "done" :end (constant :command) (constant :done)
+               :S (constant :id) (number (* (range "19") (any :d))) :end)
+      :main (/ (* :_ (+ :stop :done) :_ -1) ,struct)}))
+      
 (defn parse
   "The command `line` as a dictionary, or nil when it is not a command."
   [line]
